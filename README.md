@@ -177,3 +177,9 @@ This package has no CLI commands and no configuration options. It is consumed as
 **`ImportLabelCaseMismatch`** is thrown when an import alias has a case mismatch with how it is referenced in the source. This typically indicates a typo in user-written code rather than a framework bug.
 
 **Performance** — each `analyseClassByName()` call reads the class source file from disk and tokenizes it. For batch processing many classes, cache the `ClassAnalysis` results externally rather than re-analysing the same class repeatedly.
+
+## Upgrading from 3.1
+
+3.2 needs `medas-php-tokenizer` 4.1. `ClassAnalyser` gives the same results as before: it now reads the class references, declarations and brackets that the tokenizer marks, instead of working them out itself.
+
+`Exceptions\TokenIsNotChainedWell` is removed, as `ReferenceFinder` no longer follows the links between tokens itself. To check those links, call `TokenTree::assertConsistent()` of the tokenizer, which throws `TreeIsInconsistent`.

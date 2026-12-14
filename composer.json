@@ -13,7 +13,7 @@
   "type": "library",
   "require": {
     "ext-mbstring": "*",
-    "morphp/medas-core": "^4",
+    "morphp/medas-core": "^4|^5",
     "morphp/medas-php-tokenizer": "^4.1",
     "php": "^8.4"
   },
